@@ -1,90 +1,66 @@
 package biblioteca.controller;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import biblioteca.model.Livro;
+import biblioteca.service.LivroService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Endpoints de gerenciamento dos livros.
+ */
 @RestController
+@RequestMapping("/livros")
 public class LivroController {
 
-    private static final List<Livro> livros = new ArrayList<>();
-    private static Long proximoId = 1L;
+    private final LivroService service;
 
-    @GetMapping("/")
-    public String inicio() {
-        return "Bem-vindo ao sistema de gerenciamento da Biblioteca CloudTech Solutions";
+    public LivroController(LivroService service) {
+        this.service = service;
     }
 
-    @GetMapping("/livros")
-    public List<Livro> listarLivros() {
-        return livros;
+    /** GET /livros -> lista os livros cadastrados */
+    @GetMapping
+    public List<Livro> listar() {
+        return service.listar();
     }
 
-    @PostMapping("/livros/cadastrar")
-    public Livro cadastrarLivro(@RequestBody Livro livro) {
-        livro.setId(proximoId);
-        proximoId++;
-
-        livros.add(livro);
-
-        return livro;
+    /** GET /livros/{id} -> consulta um livro; 404 se não existir */
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id)
+                .<ResponseEntity<Object>>map(ResponseEntity::ok)
+                .orElseGet(() -> naoEncontrado(id));
     }
 
-    @PutMapping("/livros/alterar/{id}")
-    public Livro alterarLivro(@PathVariable Long id, @RequestBody Livro livroAtualizado) {
-
-        for (Livro livro : livros) {
-
-            if (livro.getId().equals(id)) {
-
-                livro.setTitulo(livroAtualizado.getTitulo());
-                livro.setAutor(livroAtualizado.getAutor());
-                livro.setEditora(livroAtualizado.getEditora());
-                livro.setAno(livroAtualizado.getAno());
-                livro.setCategoria(livroAtualizado.getCategoria());
-                livro.setStatus(livroAtualizado.getStatus());
-
-                return livro;
-            }
-        }
-
-        return null;
+    /** POST /livros/cadastrar -> cadastra um livro; retorna 201 */
+    @PostMapping("/cadastrar")
+    public ResponseEntity<Livro> cadastrar(@Valid @RequestBody Livro livro) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.cadastrar(livro));
     }
 
-    @GetMapping("/livros/{id}")
-    public Livro consultarLivro(@PathVariable Long id) {
-
-        for (Livro livro : livros) {
-
-            if (livro.getId().equals(id)) {
-                return livro;
-            }
-        }
-
-        return null;
+    /** PUT /livros/alterar/{id} -> altera um livro; retorna 200 ou 404 */
+    @PutMapping("/alterar/{id}")
+    public ResponseEntity<Object> alterar(@PathVariable Long id, @Valid @RequestBody Livro livro) {
+        return service.alterar(id, livro)
+                .<ResponseEntity<Object>>map(ResponseEntity::ok)
+                .orElseGet(() -> naoEncontrado(id));
     }
 
-    @GetMapping("/documentacao")
-    public List<String> documentacao() {
+    /** DELETE /livros/deletar/{id} -> remove um livro; retorna 204 ou 404 (extra) */
+    @DeleteMapping("/deletar/{id}")
+    public ResponseEntity<Object> deletar(@PathVariable Long id) {
+        return service.deletar(id)
+                ? ResponseEntity.noContent().build()
+                : naoEncontrado(id);
+    }
 
-        List<String> endpoints = new ArrayList<>();
-
-        endpoints.add("/");
-        endpoints.add("/livros");
-        endpoints.add("/livros/cadastrar");
-        endpoints.add("/livros/alterar/{id}");
-        endpoints.add("/livros/{id}");
-        endpoints.add("/documentacao");
-
-        return endpoints;
+    private ResponseEntity<Object> naoEncontrado(Long id) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("erro", "Livro com id " + id + " não encontrado"));
     }
 }
