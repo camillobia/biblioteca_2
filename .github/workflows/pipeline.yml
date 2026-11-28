@@ -1,0 +1,55 @@
+name: CI - Build e Testes
+
+# Executa a cada push ou pull request nas branches principais e de funcionalidade
+on:
+  push:
+    branches: [ "main", "develop", "feature/**" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o código-fonte do repositório
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Configura o Java 21 com cache das dependências do Maven
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # 3. Baixa as dependências e compila
+      - name: Permitir execução do Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Compilar a aplicação
+        run: ./mvnw -B clean compile
+
+      # 4. Executa os testes JUnit 5 + MockMvc
+      - name: Executar testes automatizados
+        run: ./mvnw -B test
+
+      # 5. Gera o arquivo .jar (testes já executados no passo anterior)
+      - name: Gerar o arquivo JAR
+        run: ./mvnw -B package -DskipTests
+
+      # 6. Disponibiliza o .jar para download na aba Actions
+      - name: Publicar o JAR como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: biblioteca-api-jar
+          path: target/*.jar
+
+      # Publica os relatórios dos testes (úteis para os prints)
+      - name: Publicar relatórios de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-testes
+          path: target/surefire-reports/
