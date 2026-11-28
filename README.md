@@ -2,7 +2,7 @@
 
 API REST em **Java 21 + Spring Boot 4** para gerenciar o acervo de livros de uma biblioteca. O projeto também aplica práticas de DevOps: Git/GitHub, testes manuais no Thunder Client, testes automatizados com JUnit 5 + MockMvc, integração contínua com GitHub Actions e deploy na Railway.
 
-**URL pública (Railway):** `https://SEU-PROJETO.up.railway.app` ← substitua depois do deploy
+**URL pública (Railway):** https://biblioteca2-production.up.railway.app
 
 ## Modelo `Livro`
 
