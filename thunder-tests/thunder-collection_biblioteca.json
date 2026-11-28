@@ -1,0 +1,124 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Biblioteca CloudTech",
+  "collectionId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+  "dateExported": "2026-11-28T12:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "727ab42a-6fc7-4957-95c2-b8292a7cc841",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "1 GET Página inicial",
+      "url": "{{baseUrl}}/",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "e2986aee-e47e-46d0-ba19-f03727199294",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "2 GET Listar livros",
+      "url": "{{baseUrl}}/livros",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "bb7c6713-20cc-4b3c-9d63-f983def2ea6b",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "3 POST Cadastrar livro",
+      "url": "{{baseUrl}}/livros/cadastrar",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"titulo\": \"Banco de Dados para Iniciantes\",\n  \"autor\": \"Maria Souza\",\n  \"editora\": \"EduTech\",\n  \"ano\": 2023,\n  \"categoria\": \"Informática\",\n  \"status\": \"Disponível\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "df10f235-bbc4-4cce-a8e3-45d172e81d8e",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "4 GET Livro por id",
+      "url": "{{baseUrl}}/livros/3",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "5f424a74-6cbc-4f56-b3cc-86b460e04197",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "5 PUT Alterar livro",
+      "url": "{{baseUrl}}/livros/alterar/3",
+      "method": "PUT",
+      "sortNum": 50000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"titulo\": \"Banco de Dados Essencial\",\n  \"autor\": \"Maria Souza\",\n  \"editora\": \"EduTech\",\n  \"ano\": 2024,\n  \"categoria\": \"Banco de Dados\",\n  \"status\": \"Emprestado\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "02f3f146-fa2f-4936-a1d4-2eba55c1a640",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "6 GET Livro inexistente (404)",
+      "url": "{{baseUrl}}/livros/999",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "b1cb4649-8ad6-4358-ae05-7218fce2d673",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "7 GET Documentação",
+      "url": "{{baseUrl}}/documentacao",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "caa0d117-ddff-4f0d-9b9b-88ee353209d4",
+      "colId": "4e576750-3ddb-4090-bd7d-a402a59bc405",
+      "containerId": "",
+      "name": "8 DELETE Remover livro",
+      "url": "{{baseUrl}}/livros/deletar/3",
+      "method": "DELETE",
+      "sortNum": 80000,
+      "created": "2026-11-28T12:00:00.000Z",
+      "modified": "2026-11-28T12:00:00.000Z",
+      "headers": [],
+      "tests": []
+    }
+  ]
+}
